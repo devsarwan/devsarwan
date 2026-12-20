@@ -1,88 +1,82 @@
 name: Update GitHub Contribution Analytics
-'on':
+
+on:
   schedule:
-    - cron: 0 0 * * *
-  workflow_dispatch: null
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: github-profile-assets
   cancel-in-progress: false
+
 jobs:
   generate:
-    name: Generate Contribution Cards
+    name: Generate and Publish Contribution Cards
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          persist-credentials: true
-      - name: Configure Git
-        run: >
-          git config user.name "github-actions[bot]"
 
-          git config user.email
-          "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Generate contribution analytics
         uses: seijikohara/profile-cards-action@v1
         with:
-          github-token: '${{ secrets.GITHUB_TOKEN }}'
-          username: devsarwan
-          cards: 'contributions,lifetime,momentum,repositories'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ github.repository_owner }}
+          cards: contributions,lifetime,momentum,repositories
           output-dir: assets
-          themes: 'light,dark'
+          themes: light,dark
           palette: green
-          commit: true
-          commit-message: 'chore: update GitHub contribution analytics'
-      - name: Verify generated SVG files
+          commit: false
+
+      - name: Validate generated SVG assets
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
 
-          files=(
-            assets/contributions.dark.svg
-            assets/contributions.light.svg
-            assets/lifetime.dark.svg
-            assets/lifetime.light.svg
-            assets/momentum.dark.svg
-            assets/momentum.light.svg
-            assets/repositories.dark.svg
-            assets/repositories.light.svg
-          )
+          for card in contributions lifetime momentum repositories; do
+            for theme in light dark; do
+              file="assets/${card}.${theme}.svg"
 
-          for file in "${files[@]}"; do
-            if [[ ! -s "$file" ]]; then
-              echo "::error::Missing or empty SVG: $file"
-              exit 1
-            fi
+              if [[ ! -s "$file" ]]; then
+                echo "::error file=$file::Missing or empty SVG asset."
+                exit 1
+              fi
 
-            if ! grep -q '<svg' "$file"; then
-              echo "::error::Invalid SVG: $file"
-              exit 1
-            fi
+              if ! grep -q '<svg' "$file"; then
+                echo "::error file=$file::Invalid SVG content."
+                exit 1
+              fi
 
-            echo "Verified: $file"
+              echo "Verified: $file"
+            done
           done
 
-          echo "All contribution cards generated successfully."
-      - name: Commit and push changes
-        shell: bash
-        env:
-          BRANCH: '${{ github.ref_name }}'
-        run: |
-          set -e
+          echo "All contribution analytics assets validated."
 
-          git add assets/
+      - name: Commit and push assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for card in contributions lifetime momentum repositories; do
+            git add "assets/${card}.light.svg" "assets/${card}.dark.svg"
+          done
 
           if git diff --cached --quiet; then
-            echo "No additional changes to commit."
+            echo "Contribution analytics are already up to date."
             exit 0
           fi
 
-          git commit -m "chore: update contribution analytics"
-
-          git pull --rebase origin "$BRANCH"
-
-          git push origin "HEAD:$BRANCH"
+          git commit -m "chore(assets): update contribution analytics"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
