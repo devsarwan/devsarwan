@@ -4,15 +4,13 @@
 
   <h1>About Me</h1>
 
-  <p>
-    <strong>Developer · Founder · Lifelong Learner</strong>
-  </p>
+  <p><strong>Developer · Founder · Lifelong Learner</strong></p>
 
   <p>My Journey · Projects · Achievements · Contributions</p>
 
-  <a href="./README.md">
+  <a href="https://github.com/devsarwan">
     <img
-      src="https://img.shields.io/badge/BACK_TO_README-0969DA?style=for-the-badge&logo=github&logoColor=white"
+      src="https://img.shields.io/badge/BACK_TO_PROFILE-0969DA?style=for-the-badge&logo=github&logoColor=white"
       alt="Back to GitHub Profile"
     />
   </a>

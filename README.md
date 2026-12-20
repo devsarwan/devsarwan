@@ -172,11 +172,11 @@ Technologies I use and explore to design, develop, and maintain software.
   />
 
   <img
-    src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub-readme-stats.vercel.app%2Fapi%3Fusername%3Ddevsarwan%26include_all_commits%3Dtrue&query=%24.totalCommits&label=TOTAL%20COMMITS&color=0969DA&style=for-the-badge&logo=git&logoColor=white"
-    alt="Total Commits"
+    src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%3Adevsarwan&query=%24.total_count&label=PUBLIC%20COMMITS&color=0969DA&style=for-the-badge&logo=git&logoColor=white"
+    alt="Public Commits"
   />
 
-  <a href="./ABOUT.md">
+  <a href="https://github.com/devsarwan/devsarwan/blob/main/ABOUT.MD">
     <img
       src="https://img.shields.io/badge/MORE_ABOUT_ME-0969DA?style=for-the-badge&logo=readme&logoColor=white"
       alt="Explore My Journey, Projects and Achievements"
