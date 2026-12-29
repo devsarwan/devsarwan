@@ -1,8 +1,11 @@
 name: Update GitHub Contribution Analytics
 
 on:
+  # Run weekly every Sunday at 00:05 UTC
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "5 0 * * 0"
+
+  # Allow manual execution
   workflow_dispatch:
 
 permissions:
@@ -14,16 +17,19 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate and Publish Contribution Cards
+    name: Generate and Publish Contribution Analytics
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: true
 
+      # 2. Generate contribution analytics cards
       - name: Generate contribution analytics
         uses: seijikohara/profile-cards-action@v1
         with:
@@ -35,13 +41,26 @@ jobs:
           palette: green
           commit: false
 
-      - name: Validate generated SVG assets
+      # 3. Validate generated SVG assets
+      - name: Validate generated assets
         shell: bash
         run: |
           set -euo pipefail
 
-          for card in contributions lifetime momentum repositories; do
-            for theme in light dark; do
+          cards=(
+            contributions
+            lifetime
+            momentum
+            repositories
+          )
+
+          themes=(
+            light
+            dark
+          )
+
+          for card in "${cards[@]}"; do
+            for theme in "${themes[@]}"; do
               file="assets/${card}.${theme}.svg"
 
               if [[ ! -s "$file" ]]; then
@@ -54,29 +73,39 @@ jobs:
                 exit 1
               fi
 
-              echo "Verified: $file"
+              echo "Validated: $file"
             done
           done
 
-          echo "All contribution analytics assets validated."
+          echo "All 8 contribution analytics SVGs validated."
 
-      - name: Commit and push assets
+      # 4. Commit and publish only changed assets
+      - name: Commit and push updated assets
         shell: bash
         run: |
           set -euo pipefail
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for card in contributions lifetime momentum repositories; do
-            git add "assets/${card}.light.svg" "assets/${card}.dark.svg"
-          done
+          git add \
+            assets/contributions.light.svg \
+            assets/contributions.dark.svg \
+            assets/lifetime.light.svg \
+            assets/lifetime.dark.svg \
+            assets/momentum.light.svg \
+            assets/momentum.dark.svg \
+            assets/repositories.light.svg \
+            assets/repositories.dark.svg
 
           if git diff --cached --quiet; then
-            echo "Contribution analytics are already up to date."
+            echo "Analytics are already up to date."
             exit 0
           fi
 
           git commit -m "chore(assets): update contribution analytics"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          echo "Contribution analytics successfully published."

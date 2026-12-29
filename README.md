@@ -14,7 +14,7 @@
   <td width="4%"></td>
   <td width="68%" align="center" valign="middle">
 
-  <img
+<img
     src="https://github.com/user-attachments/assets/43bc955e-3c2b-4f5a-8392-f61c02a745d2"
     width="95%"
     alt="Sarwan Yadav — Developer & Founder"
@@ -22,12 +22,12 @@
 
   <br/>
 
-  <img
+<img
     src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=17&pause=1500&color=58A6FF&center=true&vCenter=true&width=435&lines=B.Tech+CSE+(AI+%26+ML)+Student;Founder+%40+EllowDigital;Developer+%7C+Learner+%7C+Builder"
     alt="Developer, Learner and Builder"
   />
 
-  <br/><br/>
+<br/><br/>
 
   <a href="https://github.com/devsarwan">
     <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
@@ -39,7 +39,7 @@
     <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
   </a>
 
-  <br/><br/>
+<br/><br/>
 
   <a href="https://github.com/devsarwan?tab=followers">
     <img src="https://img.shields.io/github/followers/devsarwan?style=flat-square&logo=github&logoColor=white&label=Followers&color=0969DA" alt="GitHub Followers"/>
@@ -166,12 +166,12 @@ Technologies I use and explore to design, develop, and maintain software.
 
 <div align="center">
 
-  <img
+<img
     src="https://komarev.com/ghpvc/?username=devsarwan&style=for-the-badge&color=0969DA&label=PROFILE+VIEWS"
     alt="Profile Views"
   />
 
-  <img
+<img
     src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%3Adevsarwan&query=%24.total_count&label=PUBLIC%20COMMITS&color=0969DA&style=for-the-badge&logo=git&logoColor=white"
     alt="Public Commits"
   />
@@ -189,14 +189,14 @@ Technologies I use and explore to design, develop, and maintain software.
 
 <div align="center">
 
-  <img
+<img
     src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0969DA,100:0D1117&height=55&section=footer"
     width="100%"
     alt="Footer"
   />
 
-  **Stay Curious. Keep Building. Never Stop Learning.**
+**Stay Curious. Keep Building. Never Stop Learning.**
 
-  <sub>Built with purpose by Sarwan Yadav.</sub>
+<sub>Built with purpose by Sarwan Yadav.</sub>
 
 </div>

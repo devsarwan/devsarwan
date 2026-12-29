@@ -274,14 +274,14 @@ An overview of my development activity, contribution history, consistency, and r
 
 <div align="center">
 
-  <img
+<img
     src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0969DA,100:0D1117&height=55&section=footer"
     width="100%"
     alt="Footer"
   />
 
-  **Stay Curious. Keep Building. Never Stop Learning.**
+**Stay Curious. Keep Building. Never Stop Learning.**
 
-  <sub>Built with purpose by Sarwan Yadav.</sub>
+<sub>Built with purpose by Sarwan Yadav.</sub>
 
 </div>

@@ -1,8 +1,11 @@
 name: Generate Contribution Snake
 
 on:
+  # Run weekly every Sunday at 00:05 UTC
   schedule:
-    - cron: '5 0 * * *'
+    - cron: "5 0 * * 0"
+
+  # Allow manual execution
   workflow_dispatch:
 
 permissions:
@@ -14,16 +17,19 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate and Publish Snake
+    name: Generate and Publish Contribution Snake
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          persist-credentials: true
 
+      # 2. Generate light and dark contribution snake
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         with:
@@ -33,21 +39,50 @@ jobs:
             assets/github-snake.svg?palette=github
             assets/github-snake-dark.svg?palette=github-dark
 
-      - name: Commit and push assets
+      # 3. Validate generated SVG files
+      - name: Validate generated assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for file in \
+            assets/github-snake.svg \
+            assets/github-snake-dark.svg
+          do
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Missing or empty generated file: $file"
+              exit 1
+            fi
+
+            if ! grep -q '<svg' "$file"; then
+              echo "::error::Invalid SVG file: $file"
+              exit 1
+            fi
+
+            echo "Validated: $file"
+          done
+
+      # 4. Commit and push only when changes exist
+      - name: Commit and push updated assets
         shell: bash
         run: |
           set -euo pipefail
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/github-snake.svg assets/github-snake-dark.svg
+          git add \
+            assets/github-snake.svg \
+            assets/github-snake-dark.svg
 
           if git diff --cached --quiet; then
-            echo "Contribution snake is already up to date."
+            echo "No changes detected. Assets are already up to date."
             exit 0
           fi
 
           git commit -m "chore(assets): update contribution snake"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          echo "Contribution snake assets successfully published."
